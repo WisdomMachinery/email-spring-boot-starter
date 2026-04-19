@@ -1,0 +1,78 @@
+# ============================================================
+# Email Spring Boot Starter 默认配置示例
+# ============================================================
+# 请将需要的配置项复制到你的 application.yml 中
+# ============================================================
+
+email:
+  starter:
+    # 总开关
+    enabled: true
+
+    # 默认发件人地址
+    default-from: no-reply@example.com
+
+    # 默认编码
+    default-encoding: UTF-8
+
+    # ---------------- 主 SMTP 服务器 ----------------
+    primary:
+      host: smtp.qq.com
+      port: 587
+      username: your-email@qq.com
+      password: your-auth-code
+      starttls: true
+      ssl: false
+      connection-timeout: 10s
+      send-timeout: 30s
+      weight: 10
+
+    # ---------------- 备用 SMTP 服务器列表 ----------------
+    fallback:
+      - host: smtp.163.com
+        port: 465
+        username: your-email@163.com
+        password: your-password
+        starttls: false
+        ssl: true
+        weight: 5
+
+    # ---------------- 线程池配置 ----------------
+    thread-pool:
+      core-size: 4
+      max-size: 16
+      keep-alive: 60s
+      queue-capacity: 1000
+      thread-name-prefix: "email-sender-"
+      async: true
+
+    # ---------------- 重试策略 ----------------
+    retry:
+      enabled: true
+      max-attempts: 3
+      initial-interval: 2s
+      multiplier: 2.0
+      max-interval: 60s
+
+    # ---------------- 定时调度 ----------------
+    scheduler:
+      pool-size: 2
+      thread-name-prefix: "email-scheduler-"
+
+    # ---------------- 健康检查 ----------------
+    health-check:
+      enabled: true
+      interval: 30s
+      timeout: 5s
+
+    # ---------------- 模板配置 ----------------
+    template:
+      location: "classpath:/templates/email/"
+      suffix: ".ftl"
+      cache: true
+
+    # ---------------- 死信队列 ----------------
+    dead-letter-queue:
+      enabled: true
+      max-size: 10000
+      log-enabled: true
